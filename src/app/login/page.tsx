@@ -25,29 +25,46 @@ const DEMO_ACCOUNTS = [
     badge: "RT",
   },
   {
+<<<<<<< HEAD
     label: "Warga RT 001",
+=======
+    label: "Warga (Rumah 12A)",
+>>>>>>> 20157dbf3b3cb0a8f08788e2ebfe475b3a146492
     username: "warga_demo",
     password: "demo123",
     badge: "Warga",
   },
   {
+<<<<<<< HEAD
     label: "Warga RT 001",
+=======
+    label: "Warga (Rumah 07)",
+>>>>>>> 20157dbf3b3cb0a8f08788e2ebfe475b3a146492
     username: "warga2_rt1",
     password: "demo123",
     badge: "Warga",
   },
   {
+<<<<<<< HEAD
     label: "Warga RT 001",
+=======
+    label: "Warga (Rumah 07)",
+>>>>>>> 20157dbf3b3cb0a8f08788e2ebfe475b3a146492
     username: "warga3_rt1",
     password: "demo123",
     badge: "Warga",
   },
   {
+<<<<<<< HEAD
     label: "Penyewa RT 001",
+=======
+    label: "Penyewa (Rumah 15)",
+>>>>>>> 20157dbf3b3cb0a8f08788e2ebfe475b3a146492
     username: "penyewa_demo",
     password: "demo123",
     badge: "Warga",
   },
+<<<<<<< HEAD
   {
     label: "Warga RT 002",
     username: "warga_rt2",
@@ -60,6 +77,8 @@ const DEMO_ACCOUNTS = [
     password: "demo123",
     badge: "Warga",
   },
+=======
+>>>>>>> 20157dbf3b3cb0a8f08788e2ebfe475b3a146492
 ];
 
 export default function LoginPage() {
@@ -87,7 +106,6 @@ export default function LoginPage() {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        credentials: "include",
         body: JSON.stringify({ identifier, password }),
       });
       const data = await res.json().catch(() => ({}));
@@ -96,7 +114,16 @@ export default function LoginPage() {
         return;
       }
       setSession(data.accessToken, data.user);
-      router.push("/dashboard");
+
+      // Redirect based on role
+      const role = data.user?.role;
+      if (role === "pengurus_rw") {
+        router.push("/dashboard/rw-pengurus");
+      } else if (role === "pengurus_rt") {
+        router.push("/dashboard/rt");
+      } else {
+        router.push("/dashboard/warga");
+      }
     } finally {
       setPending(false);
     }
@@ -318,12 +345,20 @@ export default function LoginPage() {
           className="text-center text-sm mt-4"
           style={{ color: "var(--text-muted)" }}
         >
+<<<<<<< HEAD
           Admin atau Pengurus?{" "}
+=======
+          Belum punya akun?{" "}
+>>>>>>> 20157dbf3b3cb0a8f08788e2ebfe475b3a146492
           <Link
             href="/register"
             style={{ color: "var(--primary)", textDecoration: "underline" }}
           >
+<<<<<<< HEAD
             Daftarkan Warga
+=======
+            Registrasi Warga
+>>>>>>> 20157dbf3b3cb0a8f08788e2ebfe475b3a146492
           </Link>
         </p>
         <p className="text-center text-xs mt-2">

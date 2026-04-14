@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/contexts/auth-context";
+import { useRouter } from "next/navigation";
 
 type TagihanRow = {
   id: string;
@@ -52,10 +53,29 @@ const STATUS_LABEL: Record<string, string> = {
 
 export default function DashboardPage() {
   const { user, apiFetch } = useAuth();
+<<<<<<< HEAD
+=======
+  const router = useRouter();
+>>>>>>> 20157dbf3b3cb0a8f08788e2ebfe475b3a146492
   const [summary, setSummary] = useState<Summary | null>(null);
   const [tagihan, setTagihan] = useState<TagihanRow[]>([]);
   const [pengumuman, setPengumuman] = useState<PengumumanRow[]>([]);
   const [rwData, setRwData] = useState<RwData | null>(null);
+<<<<<<< HEAD
+=======
+
+  // Redirect based on role
+  useEffect(() => {
+    if (!user) return;
+    if (user.role === "pengurus_rw") {
+      router.push("/dashboard/rw-pengurus");
+    } else if (user.role === "pengurus_rt") {
+      router.push("/dashboard/rt");
+    } else {
+      router.push("/dashboard/warga");
+    }
+  }, [user, router]);
+>>>>>>> 20157dbf3b3cb0a8f08788e2ebfe475b3a146492
 
   useEffect(() => {
     if (!user) return;
@@ -103,7 +123,11 @@ export default function DashboardPage() {
               <Link
                 key={rt.rtId}
                 href="/dashboard/rw"
+<<<<<<< HEAD
                 className="card items-center justify-between gap-4 hover:border-emerald-300 block"
+=======
+                className="card flex items-center justify-between gap-4 hover:border-emerald-300 block"
+>>>>>>> 20157dbf3b3cb0a8f08788e2ebfe475b3a146492
                 style={{ textDecoration: "none" }}
               >
                 <div>
@@ -121,7 +145,11 @@ export default function DashboardPage() {
                     {rt.totalPemasukan.toLocaleString("id-ID")}
                   </div>
                 </div>
+<<<<<<< HEAD
                 <div className="text-right flex shrink-0">
+=======
+                <div className="text-right flex-shrink-0">
+>>>>>>> 20157dbf3b3cb0a8f08788e2ebfe475b3a146492
                   <div
                     className="text-xl font-bold"
                     style={{
@@ -297,7 +325,11 @@ export default function DashboardPage() {
                       </div>
                     </div>
                     <div
+<<<<<<< HEAD
                       className="text-sm font-semibold flex shrink-0"
+=======
+                      className="text-sm font-semibold flex-shrink-0"
+>>>>>>> 20157dbf3b3cb0a8f08788e2ebfe475b3a146492
                       style={{ color: "var(--text)" }}
                     >
                       Rp {Number(t.nominal).toLocaleString("id-ID")}
